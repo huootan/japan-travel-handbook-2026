@@ -249,6 +249,112 @@
       color: #102542;
     }
 
+    /* Header right-side action group: 📥 下載 PDF + 收合選單 */
+    .header-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-shrink: 0;
+    }
+
+    .quick-jump-label {
+      white-space: nowrap;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .btn-toggle-nav {
+      white-space: nowrap;
+    }
+
+    .btn-download-pdf {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      white-space: nowrap;
+      background: linear-gradient(135deg, #34D399 0%, #10B981 45%, #FACC15 100%);
+      color: #062A1F;
+      border: 1.5px solid #FFFFFF;
+      border-radius: 999px;
+      padding: 0.22rem 0.8rem;
+      font-size: 0.8rem;
+      font-weight: 900;
+      text-decoration: none;
+      box-shadow: 0 2px 8px rgba(16, 185, 129, 0.45);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-download-pdf:hover, .btn-download-pdf:focus-visible {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 14px rgba(250, 204, 21, 0.6);
+      outline: none;
+    }
+
+    /* Cover download bar (below cover hero) */
+    .cover-download-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem 0.8rem;
+      background: linear-gradient(135deg, #ECFDF5 0%, #FEF9C3 100%);
+      border: 2px solid #10B981;
+      border-radius: 14px;
+      padding: 0.85rem 1rem;
+      margin: -0.4rem 0 1.2rem;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.15);
+    }
+
+    .btn-cover-download {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      background: linear-gradient(135deg, #047857 0%, #10B981 60%, #F59E0B 100%);
+      color: #FFFFFF;
+      font-size: 1.02rem;
+      font-weight: 900;
+      text-decoration: none;
+      padding: 0.7rem 1.2rem;
+      border-radius: 12px;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 4px 14px rgba(4, 120, 87, 0.35);
+      line-height: 1.35;
+      text-align: center;
+    }
+
+    .btn-cover-download:hover, .btn-cover-download:focus-visible {
+      filter: brightness(1.08);
+      outline: none;
+    }
+
+    .btn-cover-preview {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: #FFFFFF;
+      color: #1B365D;
+      border: 2px solid #1B365D;
+      font-size: 0.9rem;
+      font-weight: 800;
+      text-decoration: none;
+      padding: 0.55rem 0.95rem;
+      border-radius: 12px;
+    }
+
+    .btn-cover-preview:hover, .btn-cover-preview:focus-visible {
+      background: #1B365D;
+      color: #FFFFFF;
+      outline: none;
+    }
+
+    .cover-download-note {
+      flex-basis: 100%;
+      font-size: 0.8rem;
+      color: #475569;
+      font-weight: 600;
+    }
+
     .day-subnav {
       max-width: 1280px;
       margin: 0.48rem auto 0.15rem;
@@ -372,8 +478,33 @@
         padding: 0.22rem 0.5rem 0.22rem 0.62rem;
         box-shadow: inset 4px 0 0 var(--city-color, #1B365D), 0 2px 6px rgba(0, 0, 0, 0.25);
       }
-      .qjl-extra {
+      .qjl-extra, .qjl-nav {
         display: none;
+      }
+      .sticky-navbar {
+        padding-left: 0.6rem;
+        padding-right: 0.6rem;
+      }
+      .quick-jump-header {
+        gap: 0.35rem;
+      }
+      .quick-jump-label {
+        font-size: 0.84rem;
+      }
+      .header-actions {
+        gap: 0.3rem;
+      }
+      .btn-download-pdf, .btn-toggle-nav {
+        font-size: 0.74rem;
+        padding: 0.2rem 0.55rem;
+      }
+      .btn-cover-download {
+        width: 100%;
+        font-size: 0.95rem;
+      }
+      .btn-cover-preview {
+        width: 100%;
+        justify-content: center;
       }
     }
 
@@ -682,10 +813,14 @@
       font-size: 0.88rem;
     }
 
-    .cover-meta-item strong {
+    .cover-meta-item > strong:first-child {
       color: #FDE68A;
       display: block;
       margin-bottom: 0.2rem;
+    }
+
+    .cover-meta-item strong {
+      color: #FDE68A;
     }
 
     /* Two-Part Master Structure Banners */
@@ -1454,8 +1589,11 @@
   <!-- Top Sticky Collapsible Quick-Jump Bar -->
   <header class="sticky-navbar no-print">
     <div class="quick-jump-header" onclick="toggleQuickJump()">
-      <span class="quick-jump-label">⚡ 快速跳轉導覽<span class="qjl-extra">（2026–2027 京阪名旅遊手冊）</span></span>
-      <button type="button" class="btn-toggle-nav" id="btn-toggle-quickjump" aria-expanded="true">收合選單 ▲</button>
+      <span class="quick-jump-label"><span class="qjl-main">⚡ 快速跳轉<span class="qjl-nav">導覽</span></span><span class="qjl-extra">（2026–2027 京阪名旅遊手冊）</span></span>
+      <div class="header-actions">
+        <a href="japan_travel_handbook_2026.pdf" download="2026-2027日本京阪名旅遊手冊.pdf" class="btn-download-pdf" id="btn-download-pdf-top" onclick="event.stopPropagation()">📥 下載 PDF</a>
+        <button type="button" class="btn-toggle-nav" id="btn-toggle-quickjump" aria-expanded="true">收合選單 ▲</button>
+      </div>
     </div>
     
     <div class="quick-map-strip" role="toolbar" aria-label="路線圖速開">
@@ -1510,6 +1648,13 @@
         </div>
       </div>
     </section>
+
+    <!-- Cover Download Bar: offline sanitized PDF (web only, hidden in PDF) -->
+    <div class="cover-download-bar no-print" id="cover-download-bar">
+      <a href="japan_travel_handbook_2026.pdf" download="2026-2027日本京阪名旅遊手冊.pdf" class="btn-cover-download" id="btn-download-pdf-cover">📥 下載離線版旅遊手冊 PDF（含三城路線圖・無個資安全版）</a>
+      <a href="japan_travel_handbook_2026.pdf" target="_blank" rel="noopener" class="btn-cover-preview" id="btn-preview-pdf-cover">↗️ 線上直接預覽 PDF</a>
+      <span class="cover-download-note">💡 適合手機離線閱讀，不含個資與訂位碼（iPhone 可用「線上直接預覽」後分享存到「檔案」或 Apple Books）。</span>
+    </div>
 
     <!-- Three City Route Overview Maps (大阪・京都・名古屋) -->
     
@@ -3614,7 +3759,7 @@
   <text x="895" y="255" class="st-sub" fill="#B91C1C" style="font-weight:bold;">★08:45 報到 / 09:00 發車</text>
 
   <rect x="35" y="275" width="1030" height="42" rx="6" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1"/>
-  <text x="50" y="301" class="info-text">📍 集合點地址：CORE meiekiビル 1F, 5-10 Tsubakicho（太閤通口出來過馬路右前方）。訂單 #26KK280430096（當地服務商 KKT：+81-080-9410-2090）。</text>
+  <text x="50" y="301" class="info-text">📍 集合點地址：CORE meiekiビル 1F, 5-10 Tsubakicho（太閤通口出來過馬路右前方）。（當地服務商 KKT：+81-080-9410-2090）。</text>
 
   <!-- SEGMENT 2: KKday Tour Bus Loop -->
   <rect x="20" y="345" width="1060" height="215" rx="12" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
